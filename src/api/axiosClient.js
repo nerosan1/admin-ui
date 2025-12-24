@@ -1,0 +1,15 @@
+import axios from "axios";
+
+const axiosClient = axios.create({
+  baseURL: "http://localhost:8080/api/v1",
+});
+
+axiosClient.interceptors.request.use((config) => {
+  const token = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ijk4OGQ1YTM3OWI3OGJkZjFlNTBhNDA5MTEzZjJiMGM3NWU0NTJlNDciLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20veHByZXNzLTYwM2I0IiwiYXVkIjoieHByZXNzLTYwM2I0IiwiYXV0aF90aW1lIjoxNzY2NTcyNDY1LCJ1c2VyX2lkIjoiMm5PVE9SNmNCcmdtb01wOGNZUzNqRVZlNlVqMiIsInN1YiI6IjJuT1RPUjZjQnJnbW9NcDhjWVMzakVWZTZVajIiLCJpYXQiOjE3NjY1NzI0NjUsImV4cCI6MTc2NjU3NjA2NSwiZW1haWwiOiJ2dWFkYXBjaG9AZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbInZ1YWRhcGNob0BnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJwYXNzd29yZCJ9fQ.kphVUm-ea7ALGC6D0i019cPW3McvfVzC8cRbtZA9-iA4DPF7l3NgpgefQajfjg8hBxiPdogbr_W-IL4qnav0BomIFtwza5WmaCkbo2HPmrVxw1mMyyEbLql1-T-D4eUgaw798z64diJWOqzMa_eZ5CchPWxFqgFqjoQ9pzGecngUdN1Hq3lLtcrqBfhVPnzxH390eIrxQ0C498tqOmAPGdRQh46jQr4Zv4AyeqrMgGiXpNT9QuAaHioYyLeTx2wSol24CBOnCsmOeFYPXEph4gTU1x69GCRYXgHuKcNwyLVNkFIkzNeLvjtXXMT3F9AkmNFJb4qqEVcjlZNosNrhWQ"; // Firebase token
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export default axiosClient;
